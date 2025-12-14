@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REXORA REVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.4);
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none; 
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ════════════════════════════════════════
+           INTRO OVERLAY
+        ════════════════════════════════════════ */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .intro-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-text {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(2rem, 8vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            display: flex;
+            gap: 0.02em;
+        }
+
+        .intro-letter {
+            opacity: 1;
+            display: inline-block;
+            transition: opacity 0.25s ease-out; 
+        }
+
+        .intro-letter.dimmed {
+            opacity: 0.2;
+        }
+
+        .intro-letter.space {
+            width: 0.4em;
+        }
+
+        /* ════════════════════════════════════════
+           TRANSITION OVERLAY
+        ════════════════════════════════════════ */
+        .transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Ensure it is black */
+            background: var(--bg-primary); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ════════════════════════════════════════
+           BACKGROUND (STATIC - NO FLOW)
+        ════════════════════════════════════════ */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            /* Removed warm gradient components */
+            background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        /* ════════════════════════════════════════
+           MAIN CONTENT
+        ════════════════════════════════════════ */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            /* FIX: Increased font-weight to 500 */
+            font-weight: 500; 
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .hero-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+        }
+
+        .hero-tagline.visible {
+            opacity: 0.75;
+            transform: translateY(0);
+        }
+
+        /* ════════════════════════════════════════
+           CTA BUTTON
+        ════════════════════════════════════════ */
+        .cta-container {
+            margin-top: 3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
+        }
+
+        .cta-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cta-button {
+            position: relative;
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            overflow: hidden;
+            /* FIX: Included transform for floating effect */
+            transition: all 0.4s ease, transform 0.3s ease-out; 
+        }
+
+        .cta-button:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 30px rgba(180, 130, 90, 0.15);
+            /* FIX: Added subtle floating effect */
+            transform: translateY(-2px); 
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ════════════════════════════════════════
+           FOOTER
+        ════════════════════════════════════════ */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
+        }
+
+        .footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.6rem, 1.2vw, 0.75rem);
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ════════════════════════════════════════
+           RESPONSIVE
+        ════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .hero-title {
+                letter-spacing: 0.15em;
+            }
+
+            .hero-tagline {
+                letter-spacing: 0.2em;
+            }
+
+            .cta-button {
+                padding: 0.9rem 2rem;
+            }
+
+            .intro-text {
+                letter-spacing: 0.15em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                gap: 1rem;
+            }
+
+            .cta-container {
+                margin-top: 2rem;
+            }
+
+            .footer {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-text" id="introText">
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">E</span>
+            <span class="intro-letter">X</span>
+            <span class="intro-letter">O</span>
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">A</span>
+            <span class="intro-letter space"></span>
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">E</span>
+            <span class="intro-letter">V</span>
+            <span class="intro-letter">E</span>
+        </div>
+    </div>
+
+    <div class="transition-overlay" id="transitionOverlay">
+        <div class="intro-text" id="transitionText">
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">E</span>
+            <span class="intro-letter">X</span>
+            <span class="intro-letter">O</span>
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">A</span>
+            <span class="intro-letter space"></span>
+            <span class="intro-letter">R</span>
+            <span class="intro-letter">E</span>
+            <span class="intro-letter">V</span>
+            <span class="intro-letter">E</span>
+        </div>
+    </div>
+
+    <div class="background">
+        <div class="bg-gradient"></div>
+    </div>
+
+    <main class="main-container">
+        <div class="hero">
+            <h1 class="hero-title" id="heroTitle">REXORA REVE</h1>
+            <p class="hero-tagline" id="heroTagline">Scale Beyond Limits</p>
+            <div class="cta-container" id="ctaContainer">
+                <button class="cta-button" id="ctaButton">
+                    <span>View Packages</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <p class="footer-text">© REXORA REVE — ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // INTRO ANIMATION - OPACITY DECREASE SEQUENCE
+        // ============================================
+        const introOverlay = document.getElementById('introOverlay');
+        const introLetters = document.querySelectorAll('#introText .intro-letter');
+        const heroTitle = document.getElementById('heroTitle');
+        const heroTagline = document.getElementById('heroTagline');
+        const ctaContainer = document.getElementById('ctaContainer');
+        const footer = document.getElementById('footer');
+
+        function playOpacitySequence(letters, duration, callback) {
+            const letterCount = letters.length;
+            const interval = duration / (letterCount * 0.8); 
+
+            letters.forEach((letter, index) => {
+                setTimeout(() => {
+                    letter.classList.add('dimmed');
+                }, index * interval);
+            });
+
+            setTimeout(() => {
+                if (callback) callback();
+            }, duration + 500); 
+        }
+
+        function showMainContent() {
+            introOverlay.classList.add('hidden');
+            
+            setTimeout(() => {
+                heroTitle.classList.add('visible');
+                heroTagline.classList.add('visible');
+                ctaContainer.classList.add('visible');
+                footer.classList.add('visible');
+            }, 200);
+        }
+
+        // Start intro on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                playOpacitySequence(introLetters, 1200, showMainContent); 
+            }, 400);
+        });
+
+        // ============================================
+        // CTA TRANSITION ANIMATION
+        // ============================================
+        const ctaButton = document.getElementById('ctaButton');
+        const transitionOverlay = document.getElementById('transitionOverlay');
+        const transitionLetters = document.querySelectorAll('#transitionText .intro-letter');
+
+        ctaButton.addEventListener('click', () => {
+            // Reset letters
+            transitionLetters.forEach(letter => {
+                letter.classList.remove('dimmed');
+            });
+
+            // Show overlay immediately
+            transitionOverlay.classList.add('active');
+
+            // Play animation for effect, then navigate
+            setTimeout(() => {
+                playOpacitySequence(transitionLetters, 1200, () => {
+                    // Navigate AFTER the animation completes
+                    window.location.href = 'packages.html'; 
+                });
+            }, 200);
+        });
+    </script>
+</body>
+</html>
