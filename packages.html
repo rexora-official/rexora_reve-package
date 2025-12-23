@@ -14,9 +14,10 @@
             box-sizing: border-box;
         }
         
-        /* Added for transition consistency */
         :root {
             --bg-primary: #0a0a0a;
+            --gold-primary: rgba(255, 200, 100, 1);
+            --gold-secondary: rgba(200, 160, 80, 1);
         }
 
         html {
@@ -31,7 +32,7 @@
         }
         
         /* ════════════════════════════════════════
-           NEW: TRANSITION FADE-IN OVERLAY
+           TRANSITION FADE-IN OVERLAY
         ════════════════════════════════════════ */
         .fade-in-overlay {
             position: fixed;
@@ -42,7 +43,7 @@
             background: var(--bg-primary); 
             z-index: 10001;
             opacity: 1;
-            transition: opacity 0.6s ease-out; /* Match the content fade speed */
+            transition: opacity 0.6s ease-out;
         }
 
         .fade-in-overlay.hidden {
@@ -51,14 +52,13 @@
         }
 
         /* ════════════════════════════════════════
-           HORIZONTAL SCROLL CONTAINER (SMOOTHING)
+           HORIZONTAL SCROLL CONTAINER
         ════════════════════════════════════════ */
         .scroll-container {
             display: flex;
-            width: 400vw;
+            width: 600vw;
             height: 100vh;
-            /* CHANGE: Smoother and snappier transition time/curve */
-            transition: transform 0.6s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+            transition: transform 0.9s cubic-bezier(0.4, 0.0, 0.2, 1);
         }
 
         /* ════════════════════════════════════════
@@ -72,8 +72,161 @@
             align-items: center;
             position: relative;
             overflow: hidden;
-            /* FIX: Prevents tiny visible gaps between sections during scroll */
             flex-shrink: 0;
+            transition: filter 0.6s ease, opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .section:not(.active) {
+            filter: blur(8px);
+            opacity: 0.4;
+        }
+
+        .section.active {
+            filter: blur(0);
+            opacity: 1;
+        }
+
+        .section.transitioning {
+            filter: blur(15px);
+            opacity: 0.2;
+            transform: scale(0.95);
+        }
+
+        /* ════════════════════════════════════════
+           SECTION 0 - PRIVACY POLICY (DARK MINIMAL)
+        ════════════════════════════════════════ */
+        .section-privacy {
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .privacy-container {
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 2.5rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section-privacy.active .privacy-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .privacy-container::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .privacy-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+        }
+
+        .privacy-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        .privacy-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .privacy-title {
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            margin-bottom: 2rem;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .privacy-title span {
+            display: block;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.4;
+            margin-top: 0.5rem;
+        }
+
+        .privacy-section {
+            margin-bottom: 1.8rem;
+        }
+
+        .privacy-section h3 {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .privacy-section p {
+            font-size: 0.82rem;
+            font-weight: 300;
+            line-height: 1.7;
+            opacity: 0.6;
+        }
+
+        .privacy-divider {
+            width: 60px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            margin: 1.5rem 0;
+        }
+
+        .privacy-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.35;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .privacy-ambient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .privacy-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+        }
+
+        .privacy-glow-1 {
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(100, 100, 120, 0.4) 0%, transparent 70%);
+            top: -20%;
+            right: -10%;
+        }
+
+        .privacy-glow-2 {
+            width: 35vw;
+            height: 35vw;
+            background: radial-gradient(circle, rgba(80, 80, 100, 0.3) 0%, transparent 70%);
+            bottom: -15%;
+            left: -10%;
         }
 
         /* ════════════════════════════════════════
@@ -95,12 +248,17 @@
         .bubble {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle at 50% 50%, 
-                rgba(255, 255, 255, 0.95), 
-                rgba(230, 230, 230, 0.4));
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(220, 230, 255, 0.9), 
+                rgba(180, 200, 240, 0.5) 40%,
+                rgba(150, 180, 220, 0.3) 70%,
+                rgba(120, 150, 200, 0.1));
             box-shadow: 
-                0 0 30px rgba(200, 200, 200, 0.3),
-                inset 0 0 20px rgba(255, 255, 255, 0.5);
+                0 8px 32px rgba(100, 140, 200, 0.25),
+                0 0 60px rgba(150, 180, 220, 0.15),
+                inset 0 -5px 20px rgba(255, 255, 255, 0.6),
+                inset 0 5px 15px rgba(200, 220, 255, 0.4);
+            border: 1px solid rgba(200, 220, 255, 0.4);
             animation: floatBubble linear infinite;
         }
 
@@ -110,8 +268,11 @@
                 opacity: 0;
             }
             10% {
-                opacity: 0.7;
+                opacity: 0.85;
                 transform: translateY(80vh) translateX(10px) scale(1);
+            }
+            50% {
+                opacity: 0.9;
             }
             90% {
                 opacity: 0.7;
@@ -207,14 +368,14 @@
         }
 
         /* ════════════════════════════════════════
-           SECTION 4 - REVE BLACK (MATTE BLACK)
+           SECTION 4 - REVE ELITE (GOLDEN PREMIUM)
         ════════════════════════════════════════ */
-        .section-black {
-            background: #0a0a0a;
-            color: rgba(255, 255, 255, 0.85);
+        .section-elite {
+            background: linear-gradient(135deg, #1a1510 0%, #2a2015 50%, #1f1a12 100%);
+            color: rgba(255, 255, 255, 0.9);
         }
 
-        .glow-container {
+        .elite-ambient {
             position: absolute;
             width: 100%;
             height: 100%;
@@ -222,39 +383,262 @@
             pointer-events: none;
         }
 
-        .glow {
+        .elite-glow {
             position: absolute;
             border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.35;
-            animation: pulseGlow 10s ease-in-out infinite;
+            filter: blur(120px);
+            opacity: 0.3;
+            animation: eliteGlowPulse 12s ease-in-out infinite;
         }
 
-        .glow-1 {
+        .elite-glow-1 {
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(255, 180, 80, 0.4) 0%, transparent 70%);
+            top: -20%;
+            left: -15%;
+        }
+
+        .elite-glow-2 {
             width: 40vw;
             height: 40vw;
-            background: radial-gradient(circle, rgba(180, 120, 80, 0.4) 0%, transparent 70%);
-            top: -15%;
-            left: -10%;
+            background: radial-gradient(circle, rgba(200, 150, 60, 0.35) 0%, transparent 70%);
+            bottom: -20%;
+            right: -15%;
+            animation-delay: 6s;
         }
 
-        .glow-2 {
-            width: 35vw;
-            height: 35vw;
-            background: radial-gradient(circle, rgba(150, 100, 70, 0.3) 0%, transparent 70%);
-            bottom: -15%;
-            right: -10%;
-            animation-delay: 5s;
+        .elite-glow-3 {
+            width: 30vw;
+            height: 30vw;
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.25) 0%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 3s;
         }
 
-        @keyframes pulseGlow {
+        @keyframes eliteGlowPulse {
             0%, 100% {
-                opacity: 0.3;
+                opacity: 0.25;
                 transform: scale(1);
             }
             50% {
-                opacity: 0.45;
+                opacity: 0.4;
+                transform: scale(1.1);
+            }
+        }
+
+        .gold-particle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .gold-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.9) 0%, rgba(200, 150, 50, 0.4) 100%);
+            box-shadow: 0 0 6px rgba(255, 200, 100, 0.5);
+            animation: floatGoldParticle linear infinite;
+        }
+
+        @keyframes floatGoldParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+                transform: translateY(70vh) translateX(15px) scale(1);
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-10px) scale(0.7);
+                opacity: 0;
+            }
+        }
+
+        /* ════════════════════════════════════════
+           SECTION 5 - REVE BLACK (MATTE BLACK + FOG)
+        ════════════════════════════════════════ */
+        .section-black {
+            background: #0a0a0a;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .black-ambient {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .matte-texture {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255, 255, 255, 0.015) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(255, 255, 255, 0.01) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .black-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: 0.12;
+            animation: blackGlowPulse 15s ease-in-out infinite;
+        }
+
+        .black-glow-1 {
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            top: -20%;
+            left: -10%;
+        }
+
+        .black-glow-2 {
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
+            bottom: -20%;
+            right: -10%;
+            animation-delay: 7.5s;
+        }
+
+        @keyframes blackGlowPulse {
+            0%, 100% {
+                opacity: 0.08;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.15;
                 transform: scale(1.05);
+            }
+        }
+
+        /* ════════════════════════════════════════
+           FOG EFFECT FOR REVE BLACK
+        ════════════════════════════════════════ */
+        .fog-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%; /* 4/10 of section height */
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .fog-layer {
+            position: absolute;
+            bottom: 0;
+            width: 300%;
+            height: 100%;
+            animation: fogMove linear infinite;
+        }
+
+        .fog-layer-1 {
+            background: 
+                radial-gradient(ellipse 80% 50% at 10% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 30% 90%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+                radial-gradient(ellipse 70% 45% at 50% 95%, rgba(255, 255, 255, 0.07) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 35% at 70% 85%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse 80% 50% at 90% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            opacity: 0.9;
+            animation-duration: 25s;
+            filter: blur(8px);
+        }
+
+        .fog-layer-2 {
+            background: 
+                radial-gradient(ellipse 90% 55% at 5% 95%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+                radial-gradient(ellipse 70% 40% at 25% 100%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 35% at 45% 90%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse 80% 45% at 65% 95%, rgba(255, 255, 255, 0.07) 0%, transparent 45%),
+                radial-gradient(ellipse 70% 50% at 85% 100%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            opacity: 0.7;
+            animation-duration: 35s;
+            animation-delay: -10s;
+            filter: blur(12px);
+        }
+
+        .fog-layer-3 {
+            background: 
+                radial-gradient(ellipse 100% 60% at 15% 100%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 80% 50% at 35% 95%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+                radial-gradient(ellipse 70% 40% at 55% 100%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse 90% 55% at 75% 90%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 45% at 95% 95%, rgba(255, 255, 255, 0.07) 0%, transparent 45%);
+            opacity: 0.5;
+            animation-duration: 45s;
+            animation-delay: -20s;
+            filter: blur(15px);
+        }
+
+        /* Fog gradient fade at top */
+        .fog-fade {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, #0a0a0a 0%, transparent 100%);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        @keyframes fogMove {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-66.666%);
+            }
+        }
+
+        /* Minimal floating lines for Black */
+        .minimal-line-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .minimal-line {
+            position: absolute;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: floatMinimalLine linear infinite;
+        }
+
+        @keyframes floatMinimalLine {
+            0% {
+                transform: translateY(-80px) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) translateX(15px);
+                opacity: 0;
             }
         }
 
@@ -276,22 +660,38 @@
                 inset 0 0 30px rgba(255, 255, 255, 0.02);
             z-index: 10;
             opacity: 0;
-            transform: translateY(40px);
+            transform: translateY(40px) scale(0.95);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
         .section.active .glass-card {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
-        /* Lite section card (dark glass on white bg) */
         .section-lite .glass-card {
             background: rgba(0, 0, 0, 0.03);
             border: 1px solid rgba(0, 0, 0, 0.08);
             box-shadow: 
                 0 8px 32px rgba(0, 0, 0, 0.08),
                 inset 0 0 30px rgba(0, 0, 0, 0.01);
+        }
+
+        .section-elite .glass-card {
+            background: rgba(255, 200, 100, 0.03);
+            border: 1px solid rgba(255, 200, 100, 0.2);
+            box-shadow: 
+                0 8px 40px rgba(0, 0, 0, 0.4),
+                0 0 80px rgba(255, 180, 80, 0.08),
+                inset 0 0 40px rgba(255, 200, 100, 0.02);
+        }
+
+        .section-black .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 
+                0 8px 40px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.01);
         }
 
         .package-name {
@@ -310,6 +710,15 @@
             opacity: 0.5;
             margin-top: 0.4rem;
             text-transform: uppercase;
+        }
+
+        .section-elite .package-subtitle {
+            color: rgba(255, 200, 100, 0.8);
+            opacity: 0.9;
+        }
+
+        .section-black .package-subtitle {
+            color: rgba(255, 255, 255, 0.4);
         }
 
         .services-list {
@@ -340,6 +749,17 @@
             border-radius: 50%;
         }
 
+        .section-elite .services-list li::before {
+            background: rgba(255, 200, 100, 0.9);
+            opacity: 0.9;
+            box-shadow: 0 0 8px rgba(255, 200, 100, 0.5);
+        }
+
+        .section-black .services-list li::before {
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0.6;
+        }
+
         /* ════════════════════════════════════════
            PRICE BUBBLE
         ════════════════════════════════════════ */
@@ -368,6 +788,31 @@
             color: #111;
         }
 
+        .section-elite .price-bubble {
+            background: linear-gradient(135deg, rgba(45, 35, 15, 0.95) 0%, rgba(35, 28, 12, 0.95) 100%);
+            border: 1px solid rgba(255, 200, 100, 0.35);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 180, 80, 0.15);
+        }
+
+        .section-elite .price-bubble .price-text {
+            background: linear-gradient(135deg, rgba(255, 220, 140, 1) 0%, rgba(255, 180, 80, 1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-black .price-bubble {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .section-black .price-bubble .price-text {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
         @keyframes floatPriceBubble {
             0%, 100% {
                 transform: translateY(0);
@@ -385,6 +830,17 @@
             white-space: nowrap;
         }
 
+        .price-period {
+            font-size: 0.65rem;
+            font-weight: 300;
+            opacity: 0.6;
+            letter-spacing: 0.05em;
+        }
+
+        .section-elite .price-period {
+            -webkit-text-fill-color: rgba(255, 200, 100, 0.7);
+        }
+
         /* ════════════════════════════════════════
            PROGRESS BAR
         ════════════════════════════════════════ */
@@ -395,15 +851,14 @@
             height: 3px;
             background: rgba(255, 255, 255, 0.4);
             z-index: 1000;
-            transition: width 0.4s ease, background-color 0.5s ease;
+            transition: width 0.5s ease, background-color 0.5s ease;
         }
 
         /* ════════════════════════════════════════
-           SCROLL ARROW
+           SCROLL ARROWS (LEFT & RIGHT)
         ════════════════════════════════════════ */
         .scroll-arrow {
             position: fixed;
-            right: 30px;
             top: 50%;
             transform: translateY(-50%);
             width: 50px;
@@ -415,7 +870,16 @@
             opacity: 0.4;
             z-index: 1000;
             transition: opacity 0.3s ease, color 0.4s ease;
-            animation: pulseArrow 2s ease-in-out infinite;
+        }
+
+        .scroll-arrow-right {
+            right: 30px;
+            animation: pulseArrowRight 2s ease-in-out infinite;
+        }
+
+        .scroll-arrow-left {
+            left: 30px;
+            animation: pulseArrowLeft 2s ease-in-out infinite;
         }
 
         .scroll-arrow:hover {
@@ -434,12 +898,21 @@
             pointer-events: none;
         }
 
-        @keyframes pulseArrow {
+        @keyframes pulseArrowRight {
             0%, 100% {
                 transform: translateY(-50%) translateX(0);
             }
             50% {
                 transform: translateY(-50%) translateX(6px);
+            }
+        }
+
+        @keyframes pulseArrowLeft {
+            0%, 100% {
+                transform: translateY(-50%) translateX(0);
+            }
+            50% {
+                transform: translateY(-50%) translateX(-6px);
             }
         }
 
@@ -474,7 +947,6 @@
             background: rgba(255, 255, 255, 0.6);
         }
 
-        /* Lite section (dark dots) */
         .nav-dots.dark .nav-dot {
             background: rgba(0, 0, 0, 0.25);
         }
@@ -485,6 +957,19 @@
 
         .nav-dots.dark .nav-dot:hover {
             background: rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-dots.gold .nav-dot {
+            background: rgba(255, 200, 100, 0.3);
+        }
+
+        .nav-dots.gold .nav-dot.active {
+            background: rgba(255, 200, 100, 0.9);
+            box-shadow: 0 0 12px rgba(255, 200, 100, 0.5);
+        }
+
+        .nav-dots.gold .nav-dot:hover {
+            background: rgba(255, 200, 100, 0.6);
         }
 
         /* ════════════════════════════════════════
@@ -523,12 +1008,109 @@
         }
 
         /* ════════════════════════════════════════
+           WORLD TRANSITION OVERLAY
+        ════════════════════════════════════════ */
+        .world-transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+            transition: opacity 0.4s ease;
+        }
+
+        .world-transition-overlay.active {
+            opacity: 1;
+        }
+
+        /* ════════════════════════════════════════
+           PREMIUM ENTRY OVERLAY (Prime to Elite)
+        ════════════════════════════════════════ */
+        .premium-entry-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, 
+                rgba(255, 200, 100, 0.15) 0%, 
+                rgba(180, 140, 60, 0.1) 30%,
+                rgba(0, 0, 0, 0.8) 100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 998;
+            transition: opacity 0.6s ease;
+        }
+
+        .premium-entry-overlay.active {
+            opacity: 1;
+        }
+
+        .premium-entry-overlay::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200vmax;
+            height: 200vmax;
+            transform: translate(-50%, -50%) scale(0);
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-entry-overlay.active::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .premium-shimmer {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 200, 100, 0.03) 40%,
+                rgba(255, 200, 100, 0.08) 50%,
+                rgba(255, 200, 100, 0.03) 60%,
+                transparent 100%);
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .premium-shimmer.active {
+            opacity: 1;
+            animation: premiumShimmerSweep 0.8s ease-out forwards;
+        }
+
+        @keyframes premiumShimmerSweep {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* ════════════════════════════════════════
            RESPONSIVE
         ════════════════════════════════════════ */
         @media (max-width: 768px) {
             .glass-card {
                 padding: 2rem 1.5rem 3rem;
                 max-width: 360px;
+            }
+
+            .privacy-container {
+                padding: 2rem 1.5rem;
+                max-height: 80vh;
             }
 
             .price-bubble {
@@ -538,9 +1120,16 @@
             }
 
             .scroll-arrow {
-                right: 15px;
                 width: 40px;
                 height: 40px;
+            }
+
+            .scroll-arrow-right {
+                right: 15px;
+            }
+
+            .scroll-arrow-left {
+                left: 15px;
             }
 
             .scroll-arrow svg {
@@ -562,12 +1151,21 @@
                 width: 6px;
                 height: 6px;
             }
+
+            .fog-container {
+                height: 35%;
+            }
         }
 
         @media (max-width: 480px) {
             .glass-card {
                 padding: 1.8rem 1.2rem 2.8rem;
                 max-width: 320px;
+                border-radius: 18px;
+            }
+
+            .privacy-container {
+                padding: 1.5rem 1.2rem;
                 border-radius: 18px;
             }
 
@@ -593,6 +1191,18 @@
                     transform: translateX(50%) translateY(-6px);
                 }
             }
+
+            .scroll-arrow-left {
+                left: 10px;
+            }
+
+            .scroll-arrow-right {
+                right: 10px;
+            }
+
+            .fog-container {
+                height: 30%;
+            }
         }
 
         @media (min-width: 1920px) {
@@ -600,16 +1210,72 @@
                 max-width: 550px;
                 padding: 3rem 2.5rem 4rem;
             }
+
+            .privacy-container {
+                max-width: 800px;
+                padding: 3rem 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
     
     <div class="fade-in-overlay" id="fadeInOverlay"></div>
+    <div class="world-transition-overlay" id="worldTransitionOverlay"></div>
+    <div class="premium-entry-overlay" id="premiumEntryOverlay"></div>
+    <div class="premium-shimmer" id="premiumShimmer"></div>
 
     <div class="scroll-container" id="scrollContainer">
         
-        <section class="section section-lite active" data-section="0">
+        <!-- Section 0: Privacy Policy -->
+        <section class="section section-privacy" data-section="0">
+            <div class="privacy-ambient">
+                <div class="privacy-glow privacy-glow-1"></div>
+                <div class="privacy-glow privacy-glow-2"></div>
+            </div>
+            <div class="privacy-container">
+                <h2 class="privacy-title">
+                    Privacy & Service Policy
+                    <span>Rexora Reve</span>
+                </h2>
+
+                <div class="privacy-section">
+                    <h3>Client Privacy</h3>
+                    <p>Rexora Reve respects client privacy and treats all personal and business information as confidential. Client visuals, videos, designs, and brand materials are not shared, reused, or published without prior permission.</p>
+                </div>
+                <div class="privacy-divider"></div>
+
+                <div class="privacy-section">
+                    <h3>Packages & Service Scope</h3>
+                    <p>All services are delivered strictly according to the selected package. Each package operates on a monthly scope basis, which resets at the start of every billing cycle. Unused services or deliverables do not carry forward to the next month.</p>
+                </div>
+                <div class="privacy-divider"></div>
+
+                <div class="privacy-section">
+                    <h3>Revisions & Requests</h3>
+                    <p>Reasonable revisions are included within the package scope. Requests outside the defined scope may require additional approval or charges. Unlimited or daily content delivery is not guaranteed unless explicitly stated.</p>
+                </div>
+                <div class="privacy-divider"></div>
+
+                <div class="privacy-section">
+                    <h3>Subscription Packages (Elite & Black)</h3>
+                    <p>Subscription-based packages follow a structured creative system with defined limits. Content usage is flexible within the monthly scope, but overuse or misuse of the subscription is not supported.</p>
+                </div>
+                <div class="privacy-divider"></div>
+
+                <div class="privacy-section">
+                    <h3>Policy Updates</h3>
+                    <p>Rexora Reve reserves the right to update packages, service scope, or policies when required. Any changes will be reflected on the website.</p>
+                </div>
+
+                <div class="privacy-footer">
+                    © Rexora Reve — All Rights Reserved
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Rexora Lite -->
+        <section class="section section-lite" data-section="1">
             <div class="bubble-container" id="bubbleContainer"></div>
             <div class="glass-card">
                 <h2 class="package-name">Rexora Lite</h2>
@@ -625,7 +1291,8 @@
             </div>
         </section>
 
-        <section class="section section-core" data-section="1">
+        <!-- Section 2: Rexora Core -->
+        <section class="section section-core" data-section="2">
             <div class="particle-container" id="particleContainer"></div>
             <div class="glass-card">
                 <h2 class="package-name">Rexora Core</h2>
@@ -643,7 +1310,8 @@
             </div>
         </section>
 
-        <section class="section section-prime" data-section="2">
+        <!-- Section 3: Rexora Prime -->
+        <section class="section section-prime" data-section="3">
             <div class="diamond-container" id="diamondContainer"></div>
             <div class="glass-card">
                 <h2 class="package-name">Rexora Prime</h2>
@@ -663,27 +1331,64 @@
             </div>
         </section>
 
-        <section class="section section-black" data-section="3">
-            <div class="glow-container">
-                <div class="glow glow-1"></div>
-                <div class="glow glow-2"></div>
+        <!-- Section 4: Reve Elite (Golden Premium) -->
+        <section class="section section-elite" data-section="4">
+            <div class="elite-ambient">
+                <div class="elite-glow elite-glow-1"></div>
+                <div class="elite-glow elite-glow-2"></div>
+                <div class="elite-glow elite-glow-3"></div>
             </div>
+            <div class="gold-particle-container" id="goldParticleContainer"></div>
+            <div class="glass-card">
+                <h2 class="package-name">
+                    Reve Elite
+                    <span class="package-subtitle">Premium Subscription</span>
+                </h2>
+                <ul class="services-list">
+                    <li>Content Units: XXX</li>
+                    <li>Visuals & Short Videos</li>
+                    <li>Professional Social Management</li>
+                    <li>Flexible Usage</li>
+                    <li>Brand Intro Visual</li>
+                </ul>
+                <div class="price-bubble">
+                    <span class="price-text">₹10,999 <span class="price-period">/ month</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Reve Black (Matte Black + Fog) -->
+        <section class="section section-black" data-section="5">
+            <div class="black-ambient">
+                <div class="matte-texture"></div>
+                <div class="black-glow black-glow-1"></div>
+                <div class="black-glow black-glow-2"></div>
+            </div>
+            <div class="minimal-line-container" id="minimalLineContainer"></div>
+            
+            <!-- FOG EFFECT -->
+            <div class="fog-container">
+                <div class="fog-fade"></div>
+                <div class="fog-layer fog-layer-1"></div>
+                <div class="fog-layer fog-layer-2"></div>
+                <div class="fog-layer fog-layer-3"></div>
+            </div>
+            
             <div class="glass-card">
                 <h2 class="package-name">
                     Reve Black
-                    <span class="package-subtitle">Professional & Balanced</span>
+                    <span class="package-subtitle">Ultimate Experience</span>
                 </h2>
                 <ul class="services-list">
-                    <li>Premium Poster Designing: XIV</li>
-                    <li>Premium Product Highlighting Visuals: IV</li>
-                    <li>Multi-Product Highlights: II</li>
-                    <li>Social Media Handling: VIII Posts</li>
-                    <li>Brand Intro Visual</li>
-                    <li>Short Promo Videos: II</li>
-                    <li>Product Video Highlight (Premium)</li>
+                    <li>Content Units: XL</li>
+                    <li>Visuals & Short Videos</li>
+                    <li>Direct Creative Access</li>
+                    <li>Priority Handling</li>
+                    <li>Reduced Approval Loops</li>
+                    <li>Outside Routine Execution</li>
                 </ul>
                 <div class="price-bubble">
-                    <span class="price-text">₹12,999</span>
+                    <span class="price-text">₹15,999 <span class="price-period">/ month</span></span>
                 </div>
             </div>
         </section>
@@ -697,9 +1402,19 @@
         <div class="nav-dot" data-index="1"></div>
         <div class="nav-dot" data-index="2"></div>
         <div class="nav-dot" data-index="3"></div>
+        <div class="nav-dot" data-index="4"></div>
+        <div class="nav-dot" data-index="5"></div>
     </div>
 
-    <div class="scroll-arrow" id="scrollArrow">
+    <!-- Left Arrow -->
+    <div class="scroll-arrow scroll-arrow-left hidden" id="scrollArrowLeft">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+        </svg>
+    </div>
+
+    <!-- Right Arrow -->
+    <div class="scroll-arrow scroll-arrow-right" id="scrollArrowRight">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
         </svg>
@@ -717,8 +1432,8 @@
         // STATE
         // ============================================
         const state = {
-            currentSection: 0,
-            totalSections: 4,
+            currentSection: 1,
+            totalSections: 6,
             isScrolling: false,
             touchStartX: 0,
             lastScrollTime: 0
@@ -729,24 +1444,28 @@
         // ============================================
         const scrollContainer = document.getElementById('scrollContainer');
         const progressBar = document.getElementById('progressBar');
-        const scrollArrow = document.getElementById('scrollArrow');
+        const scrollArrowRight = document.getElementById('scrollArrowRight');
+        const scrollArrowLeft = document.getElementById('scrollArrowLeft');
         const navDotsContainer = document.getElementById('navDots');
         const navDots = document.querySelectorAll('.nav-dot');
         const sections = document.querySelectorAll('.section');
         const backLink = document.getElementById('backLink');
-        const fadeInOverlay = document.getElementById('fadeInOverlay'); // NEW
+        const fadeInOverlay = document.getElementById('fadeInOverlay');
+        const worldTransitionOverlay = document.getElementById('worldTransitionOverlay');
+        const premiumEntryOverlay = document.getElementById('premiumEntryOverlay');
+        const premiumShimmer = document.getElementById('premiumShimmer');
 
         // ============================================
-        // CREATE PARTICLES (unchanged)
+        // CREATE PARTICLES
         // ============================================
         function createBubbles() {
             const container = document.getElementById('bubbleContainer');
-            const count = window.innerWidth < 768 ? 10 : 18;
+            const count = window.innerWidth < 768 ? 12 : 20;
             
             for (let i = 0; i < count; i++) {
                 const bubble = document.createElement('div');
                 bubble.className = 'bubble';
-                const size = Math.random() * 80 + 30;
+                const size = Math.random() * 100 + 40;
                 bubble.style.width = `${size}px`;
                 bubble.style.height = `${size}px`;
                 bubble.style.left = `${Math.random() * 100}%`;
@@ -791,56 +1510,154 @@
             }
         }
 
+        function createGoldParticles() {
+            const container = document.getElementById('goldParticleContainer');
+            const count = window.innerWidth < 768 ? 25 : 50;
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'gold-particle';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 10 + 8}s`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        function createMinimalLines() {
+            const container = document.getElementById('minimalLineContainer');
+            const count = window.innerWidth < 768 ? 10 : 20;
+            
+            for (let i = 0; i < count; i++) {
+                const line = document.createElement('div');
+                line.className = 'minimal-line';
+                line.style.left = `${Math.random() * 100}%`;
+                line.style.animationDuration = `${Math.random() * 8 + 6}s`;
+                line.style.animationDelay = `${Math.random() * 10}s`;
+                const height = Math.random() * 40 + 40;
+                line.style.height = `${height}px`;
+                container.appendChild(line);
+            }
+        }
+
         // ============================================
-        // SCROLL LOGIC
+        // PREMIUM ENTRY ANIMATION (Prime to Elite)
+        // ============================================
+        function triggerPremiumEntry() {
+            premiumEntryOverlay.classList.add('active');
+            premiumShimmer.classList.add('active');
+            
+            setTimeout(() => {
+                premiumEntryOverlay.classList.remove('active');
+            }, 800);
+            
+            setTimeout(() => {
+                premiumShimmer.classList.remove('active');
+            }, 1000);
+        }
+
+        // ============================================
+        // SCROLL LOGIC WITH WORLD TRANSITION EFFECT
         // ============================================
         function scrollToSection(index) {
             if (index < 0 || index >= state.totalSections || state.isScrolling) return;
             
             state.isScrolling = true;
-            state.currentSection = index;
             
-            const translateX = -index * 100;
-            scrollContainer.style.transform = `translateX(${translateX}vw)`;
+            const previousSection = state.currentSection;
             
-            updateUI();
+            const enteringPremium = (previousSection === 3 && index === 4);
             
-            // CHANGE: Reduced timeout from 800ms to 650ms
+            sections.forEach(section => {
+                section.classList.add('transitioning');
+            });
+            
+            worldTransitionOverlay.classList.add('active');
+            
+            if (enteringPremium) {
+                setTimeout(() => {
+                    triggerPremiumEntry();
+                }, 200);
+            }
+            
             setTimeout(() => {
-                state.isScrolling = false;
-            }, 650);
+                state.currentSection = index;
+                
+                const translateX = -index * 100;
+                scrollContainer.style.transform = `translateX(${translateX}vw)`;
+                
+                updateUI();
+                
+                setTimeout(() => {
+                    sections.forEach(section => {
+                        section.classList.remove('transitioning');
+                    });
+                    worldTransitionOverlay.classList.remove('active');
+                    state.isScrolling = false;
+                }, enteringPremium ? 700 : 500);
+                
+            }, enteringPremium ? 250 : 150);
         }
 
         function updateUI() {
             const idx = state.currentSection;
 
-            // Progress bar
-            const progress = ((idx + 1) / state.totalSections) * 100;
-            progressBar.style.width = `${progress}%`;
+            const packageProgress = idx === 0 ? 0 : ((idx) / (state.totalSections - 1)) * 100;
+            progressBar.style.width = `${packageProgress}%`;
 
-            // Colors based on section
-            const isLite = idx === 0;
-            const progressColors = ['rgba(0,0,0,0.3)', 'rgba(245,240,235,0.5)', 'rgba(255,255,255,0.5)', 'rgba(255,255,255,0.4)'];
+            const isPrivacy = idx === 0;
+            const isLite = idx === 1;
+            const isElite = idx === 4;
+            const isBlack = idx === 5;
+
+            const progressColors = [
+                'rgba(255,255,255,0.3)',
+                'rgba(0,0,0,0.3)',
+                'rgba(245,240,235,0.5)',
+                'rgba(255,255,255,0.5)',
+                'rgba(255,200,100,0.6)',
+                'rgba(255,255,255,0.25)'
+            ];
             progressBar.style.background = progressColors[idx];
 
-            // Scroll arrow
-            if (idx === state.totalSections - 1) {
-                scrollArrow.classList.add('hidden');
+            if (idx === 0) {
+                scrollArrowLeft.classList.add('hidden');
             } else {
-                scrollArrow.classList.remove('hidden');
+                scrollArrowLeft.classList.remove('hidden');
             }
 
-            const uiColors = ['#111', '#f5f0eb', '#fff', 'rgba(255,255,255,0.85)'];
-            scrollArrow.style.color = uiColors[idx];
+            if (idx === state.totalSections - 1) {
+                scrollArrowRight.classList.add('hidden');
+            } else {
+                scrollArrowRight.classList.remove('hidden');
+            }
+
+            const uiColors = [
+                'rgba(255,255,255,0.85)',
+                '#111',
+                '#f5f0eb',
+                '#fff',
+                'rgba(255,200,100,0.9)',
+                'rgba(255,255,255,0.7)'
+            ];
+            scrollArrowRight.style.color = uiColors[idx];
+            scrollArrowLeft.style.color = uiColors[idx];
             backLink.style.color = uiColors[idx];
 
-            // Nav dots
-            navDotsContainer.classList.toggle('dark', isLite);
+            navDotsContainer.classList.remove('dark', 'gold');
+            if (isLite) {
+                navDotsContainer.classList.add('dark');
+            } else if (isElite) {
+                navDotsContainer.classList.add('gold');
+            }
+
             navDots.forEach((dot, i) => {
                 dot.classList.toggle('active', i === idx);
             });
 
-            // Sections active state
             sections.forEach((section, i) => {
                 section.classList.toggle('active', i === idx);
             });
@@ -850,13 +1667,11 @@
         // EVENT LISTENERS
         // ============================================
         
-        // Mouse wheel
         document.addEventListener('wheel', (e) => {
             e.preventDefault();
             
             const now = Date.now();
-            // CHANGE: Reduced scroll block time from 800ms to 650ms
-            if (now - state.lastScrollTime < 650) return;
+            if (now - state.lastScrollTime < 900) return;
             state.lastScrollTime = now;
             
             if (e.deltaY > 0 || e.deltaX > 0) {
@@ -866,7 +1681,6 @@
             }
         }, { passive: false });
 
-        // Touch
         document.addEventListener('touchstart', (e) => {
             state.touchStartX = e.touches[0].clientX;
         }, { passive: true });
@@ -883,19 +1697,20 @@
             }
         }, { passive: true });
 
-        // Arrow click
-        scrollArrow.addEventListener('click', () => {
+        scrollArrowRight.addEventListener('click', () => {
             scrollToSection(state.currentSection + 1);
         });
 
-        // Nav dots
+        scrollArrowLeft.addEventListener('click', () => {
+            scrollToSection(state.currentSection - 1);
+        });
+
         navDots.forEach(dot => {
             dot.addEventListener('click', () => {
                 scrollToSection(parseInt(dot.dataset.index));
             });
         });
 
-        // Keyboard
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
                 scrollToSection(state.currentSection + 1);
@@ -911,8 +1726,12 @@
             createBubbles();
             createParticles();
             createDiamonds();
+            createGoldParticles();
+            createMinimalLines();
             
-            // NEW: Fade-out the initial overlay for smooth transition
+            const translateX = -state.currentSection * 100;
+            scrollContainer.style.transform = `translateX(${translateX}vw)`;
+            
             setTimeout(() => {
                 if (fadeInOverlay) {
                     fadeInOverlay.classList.add('hidden');
