@@ -466,7 +466,7 @@
         }
 
         /* ════════════════════════════════════════
-           SECTION 5 - REVE BLACK (MATTE BLACK + FOG)
+           SECTION 5 - REVE BLACK (MATTE BLACK + FOG + SILVER)
         ════════════════════════════════════════ */
         .section-black {
             background: #0a0a0a;
@@ -528,6 +528,119 @@
         }
 
         /* ════════════════════════════════════════
+           SILVER DUST PARTICLES FOR REVE BLACK
+        ════════════════════════════════════════ */
+        .silver-dust-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .silver-dust {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 200, 210, 0.9) 0%, rgba(150, 150, 160, 0.4) 100%);
+            box-shadow: 0 0 8px rgba(200, 200, 220, 0.6);
+            animation: floatSilverDust linear infinite;
+        }
+
+        @keyframes floatSilverDust {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0.3);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(20px) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ════════════════════════════════════════
+           SILVER DIAMOND PARTICLES FOR REVE BLACK
+        ════════════════════════════════════════ */
+        .silver-diamond-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .silver-diamond {
+            position: absolute;
+            background: linear-gradient(135deg, 
+                rgba(220, 220, 230, 0.3) 0%, 
+                rgba(180, 180, 200, 0.6) 50%, 
+                rgba(150, 150, 170, 0.3) 100%);
+            box-shadow: 
+                0 0 15px rgba(200, 200, 220, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+            animation: floatSilverDiamond linear infinite;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+
+        @keyframes floatSilverDiamond {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.9;
+                transform: translateY(50vh) rotate(180deg) scale(1);
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(0.7);
+                opacity: 0;
+            }
+        }
+
+        /* Silver shimmer effect */
+        .silver-shimmer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                45deg,
+                transparent 0%,
+                transparent 40%,
+                rgba(200, 200, 220, 0.03) 45%,
+                rgba(220, 220, 240, 0.05) 50%,
+                rgba(200, 200, 220, 0.03) 55%,
+                transparent 60%,
+                transparent 100%
+            );
+            background-size: 200% 200%;
+            animation: silverShimmer 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes silverShimmer {
+            0% {
+                background-position: 200% 200%;
+            }
+            100% {
+                background-position: -200% -200%;
+            }
+        }
+
+        /* ════════════════════════════════════════
            FOG EFFECT FOR REVE BLACK
         ════════════════════════════════════════ */
         .fog-container {
@@ -535,7 +648,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
-            height: 40%; /* 4/10 of section height */
+            height: 40%;
             overflow: hidden;
             pointer-events: none;
             z-index: 5;
@@ -587,7 +700,6 @@
             filter: blur(15px);
         }
 
-        /* Fog gradient fade at top */
         .fog-fade {
             position: absolute;
             top: 0;
@@ -608,7 +720,6 @@
             }
         }
 
-        /* Minimal floating lines for Black */
         .minimal-line-container {
             position: absolute;
             width: 100%;
@@ -643,33 +754,80 @@
         }
 
         /* ════════════════════════════════════════
-           GLASS CARD
+           FLIP CARD CONTAINER
         ════════════════════════════════════════ */
-        .glass-card {
-            position: relative;
+        .flip-card-container {
+            perspective: 1500px;
             width: 90%;
             max-width: 480px;
+            height: auto;
+            min-height: 380px;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section.active .flip-card-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flip-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 380px;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            min-height: 380px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 24px;
             padding: 2.5rem 2rem 3.5rem;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             box-shadow: 
                 0 8px 32px rgba(0, 0, 0, 0.2),
                 inset 0 0 30px rgba(255, 255, 255, 0.02);
-            z-index: 10;
-            opacity: 0;
-            transform: translateY(40px) scale(0.95);
-            transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        .section.active .glass-card {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+        .flip-card-back {
+            transform: rotateY(180deg);
+            overflow-y: auto;
+            max-height: 85vh;
         }
 
-        .section-lite .glass-card {
+        .flip-card-back::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .flip-card-back::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+        }
+
+        .flip-card-back::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        /* Section-specific flip card styles */
+        .section-lite .flip-card-front,
+        .section-lite .flip-card-back {
             background: rgba(0, 0, 0, 0.03);
             border: 1px solid rgba(0, 0, 0, 0.08);
             box-shadow: 
@@ -677,7 +835,8 @@
                 inset 0 0 30px rgba(0, 0, 0, 0.01);
         }
 
-        .section-elite .glass-card {
+        .section-elite .flip-card-front,
+        .section-elite .flip-card-back {
             background: rgba(255, 200, 100, 0.03);
             border: 1px solid rgba(255, 200, 100, 0.2);
             box-shadow: 
@@ -686,7 +845,8 @@
                 inset 0 0 40px rgba(255, 200, 100, 0.02);
         }
 
-        .section-black .glass-card {
+        .section-black .flip-card-front,
+        .section-black .flip-card-back {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: 
@@ -694,6 +854,70 @@
                 inset 0 0 30px rgba(255, 255, 255, 0.01);
         }
 
+        /* Flip hint indicator */
+        .flip-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.4;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .flip-card:hover .flip-hint {
+            opacity: 0.7;
+        }
+
+        .flip-hint svg {
+            width: 14px;
+            height: 14px;
+            animation: flipHintPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes flipHintPulse {
+            0%, 100% {
+                transform: rotateY(0deg);
+            }
+            50% {
+                transform: rotateY(20deg);
+            }
+        }
+
+        /* Back to front hint */
+        .back-hint {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.6rem;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .flip-card-back:hover .back-hint {
+            opacity: 0.8;
+        }
+
+        .back-hint svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* ════════════════════════════════════════
+           CARD CONTENT STYLES
+        ════════════════════════════════════════ */
         .package-name {
             font-size: clamp(1.6rem, 4vw, 2.2rem);
             font-weight: 300;
@@ -758,6 +982,71 @@
         .section-black .services-list li::before {
             background: rgba(255, 255, 255, 0.5);
             opacity: 0.6;
+        }
+
+        /* ════════════════════════════════════════
+           BACK CARD CONTENT STYLES
+        ════════════════════════════════════════ */
+        .back-title {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .back-subtitle {
+            font-size: 0.7rem;
+            font-weight: 300;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-elite .back-subtitle {
+            color: rgba(255, 200, 100, 0.7);
+            opacity: 0.9;
+        }
+
+        .detail-item {
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .section-lite .detail-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .section-elite .detail-item {
+            border-bottom: 1px solid rgba(255, 200, 100, 0.15);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-title {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            opacity: 0.9;
+        }
+
+        .section-elite .detail-title {
+            color: rgba(255, 200, 100, 0.95);
+        }
+
+        .detail-description {
+            font-size: 0.75rem;
+            font-weight: 300;
+            line-height: 1.6;
+            opacity: 0.65;
         }
 
         /* ════════════════════════════════════════
@@ -839,6 +1128,76 @@
 
         .section-elite .price-period {
             -webkit-text-fill-color: rgba(255, 200, 100, 0.7);
+        }
+
+        /* ════════════════════════════════════════
+           CONTACT BUTTON
+        ════════════════════════════════════════ */
+        .contact-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-btn svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* Default (dark theme) */
+        .contact-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Light theme (Lite section) */
+        .contact-btn.light {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .contact-btn.light:hover {
+            background: rgba(0, 0, 0, 0.1);
+            color: rgba(0, 0, 0, 0.85);
+        }
+
+        /* Gold theme (Elite section) */
+        .contact-btn.gold {
+            background: rgba(255, 200, 100, 0.1);
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            color: rgba(255, 200, 100, 0.8);
+        }
+
+        .contact-btn.gold:hover {
+            background: rgba(255, 200, 100, 0.2);
+            color: rgba(255, 200, 100, 1);
+            box-shadow: 0 0 20px rgba(255, 200, 100, 0.2);
         }
 
         /* ════════════════════════════════════════
@@ -1103,9 +1462,18 @@
            RESPONSIVE
         ════════════════════════════════════════ */
         @media (max-width: 768px) {
-            .glass-card {
-                padding: 2rem 1.5rem 3rem;
+            .flip-card-container {
                 max-width: 360px;
+            }
+
+            .flip-card-front,
+            .flip-card-back {
+                padding: 2rem 1.5rem 3rem;
+                min-height: 350px;
+            }
+
+            .flip-card {
+                min-height: 350px;
             }
 
             .privacy-container {
@@ -1155,13 +1523,29 @@
             .fog-container {
                 height: 35%;
             }
+
+            .contact-btn {
+                bottom: 18px;
+                right: 18px;
+                padding: 0.5rem 1rem;
+                font-size: 0.6rem;
+            }
         }
 
         @media (max-width: 480px) {
-            .glass-card {
-                padding: 1.8rem 1.2rem 2.8rem;
+            .flip-card-container {
                 max-width: 320px;
+            }
+
+            .flip-card-front,
+            .flip-card-back {
+                padding: 1.8rem 1.2rem 2.8rem;
                 border-radius: 18px;
+                min-height: 320px;
+            }
+
+            .flip-card {
+                min-height: 320px;
             }
 
             .privacy-container {
@@ -1203,11 +1587,22 @@
             .fog-container {
                 height: 30%;
             }
+
+            .contact-btn {
+                bottom: 15px;
+                right: 15px;
+                padding: 0.45rem 0.9rem;
+                font-size: 0.55rem;
+            }
         }
 
         @media (min-width: 1920px) {
-            .glass-card {
+            .flip-card-container {
                 max-width: 550px;
+            }
+
+            .flip-card-front,
+            .flip-card-back {
                 padding: 3rem 2.5rem 4rem;
             }
 
@@ -1277,16 +1672,59 @@
         <!-- Section 1: Rexora Lite -->
         <section class="section section-lite" data-section="1">
             <div class="bubble-container" id="bubbleContainer"></div>
-            <div class="glass-card">
-                <h2 class="package-name">Rexora Lite</h2>
-                <ul class="services-list">
-                    <li>Poster Designing: VI</li>
-                    <li>Product Highlighting Visuals: II</li>
-                    <li>Multi-Product Highlights</li>
-                    <li>Social Media Handling: IV Posts</li>
-                </ul>
-                <div class="price-bubble">
-                    <span class="price-text">₹2,999</span>
+            
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard1">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h2 class="package-name">Rexora Lite</h2>
+                        <ul class="services-list">
+                            <li>Poster Designing: VI</li>
+                            <li>Product Highlighting Visuals: II</li>
+                            <li>Multi-Product Highlights</li>
+                            <li>Social Media Handling: IV Posts</li>
+                        </ul>
+                        <div class="flip-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 12h6m-3-3v6m9-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Tap for details
+                        </div>
+                        <div class="price-bubble">
+                            <span class="price-text">₹2,999</span>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="back-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Close
+                        </div>
+                        <h3 class="back-title">Rexora Lite</h3>
+                        <p class="back-subtitle">Starter Package Details</p>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Poster Designing (6 Graphics)</h4>
+                            <p class="detail-description">Get 6 professionally designed graphic posters per month, perfect for promotions, announcements, and brand visibility.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Product Highlighting (2/Month)</h4>
+                            <p class="detail-description">We create 2 stunning product highlight visuals each month, showcasing your products with professional aesthetics.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Multi-Product Highlights</h4>
+                            <p class="detail-description">In a single banner or video, multiple products get their spotlight, maximizing visual impact and engagement.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Social Media Handling (4 Posts)</h4>
+                            <p class="detail-description">4 social media posts created and managed monthly. Basic handling included, SEO optimization not included in this package.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1294,18 +1732,71 @@
         <!-- Section 2: Rexora Core -->
         <section class="section section-core" data-section="2">
             <div class="particle-container" id="particleContainer"></div>
-            <div class="glass-card">
-                <h2 class="package-name">Rexora Core</h2>
-                <ul class="services-list">
-                    <li>Poster Designing: X</li>
-                    <li>Product Highlighting Visuals: III</li>
-                    <li>Multi-Product Highlights: II</li>
-                    <li>Social Media Handling: VI Posts</li>
-                    <li>Brand Intro Visual</li>
-                    <li>Product Promo Videos: II</li>
-                </ul>
-                <div class="price-bubble">
-                    <span class="price-text">₹5,999</span>
+            
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard2">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h2 class="package-name">Rexora Core</h2>
+                        <ul class="services-list">
+                            <li>Poster Designing: X</li>
+                            <li>Product Highlighting Visuals: III</li>
+                            <li>Multi-Product Highlights: II</li>
+                            <li>Social Media Handling: VI Posts</li>
+                            <li>Brand Intro Visual</li>
+                            <li>Product Promo Videos: II</li>
+                        </ul>
+                        <div class="flip-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 12h6m-3-3v6m9-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Tap for details
+                        </div>
+                        <div class="price-bubble">
+                            <span class="price-text">₹5,999</span>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="back-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Close
+                        </div>
+                        <h3 class="back-title">Rexora Core</h3>
+                        <p class="back-subtitle">Growth Package Details</p>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Poster Designing (10 Graphics)</h4>
+                            <p class="detail-description">10 custom-designed posters monthly for diverse marketing needs, campaigns, and brand storytelling.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Product Highlighting (3/Month)</h4>
+                            <p class="detail-description">3 premium product visuals crafted each month to make your offerings stand out with professional appeal.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Multi-Product Highlights (2)</h4>
+                            <p class="detail-description">Two multi-product showcases combining several items in a single compelling visual or video format.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Social Media Handling (6 Posts)</h4>
+                            <p class="detail-description">6 social media posts with strategic content management to keep your audience engaged consistently.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Brand Intro Visual</h4>
+                            <p class="detail-description">A professionally crafted brand introduction visual to establish your identity and make lasting first impressions.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Product Promo Videos (2)</h4>
+                            <p class="detail-description">2 short promotional videos designed to showcase your products dynamically across digital platforms.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1313,20 +1804,83 @@
         <!-- Section 3: Rexora Prime -->
         <section class="section section-prime" data-section="3">
             <div class="diamond-container" id="diamondContainer"></div>
-            <div class="glass-card">
-                <h2 class="package-name">Rexora Prime</h2>
-                <ul class="services-list">
-                    <li>Poster Designing: XVI</li>
-                    <li>Product Highlighting Visuals: V</li>
-                    <li>Multi-Product Highlights: III</li>
-                    <li>Social Media Handling: X Posts</li>
-                    <li>Brand Intro Visual</li>
-                    <li>Product Promo Videos: III</li>
-                    <li>Festival / Campaign Visual Pack</li>
-                    <li>SEO Optimisation</li>
-                </ul>
-                <div class="price-bubble">
-                    <span class="price-text">₹7,999</span>
+            
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard3">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h2 class="package-name">Rexora Prime</h2>
+                        <ul class="services-list">
+                            <li>Poster Designing: XVI</li>
+                            <li>Product Highlighting Visuals: V</li>
+                            <li>Multi-Product Highlights: III</li>
+                            <li>Social Media Handling: X Posts</li>
+                            <li>Brand Intro Visual</li>
+                            <li>Product Promo Videos: III</li>
+                            <li>Festival / Campaign Visual Pack</li>
+                            <li>SEO Optimisation</li>
+                        </ul>
+                        <div class="flip-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 12h6m-3-3v6m9-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Tap for details
+                        </div>
+                        <div class="price-bubble">
+                            <span class="price-text">₹7,999</span>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="back-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Close
+                        </div>
+                        <h3 class="back-title">Rexora Prime</h3>
+                        <p class="back-subtitle">Professional Package Details</p>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Poster Designing (16 Graphics)</h4>
+                            <p class="detail-description">16 high-quality poster designs monthly for comprehensive marketing coverage and brand consistency.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Product Highlighting (5/Month)</h4>
+                            <p class="detail-description">5 premium product highlight visuals each month for maximum product visibility and appeal.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Multi-Product Highlights (3)</h4>
+                            <p class="detail-description">Three comprehensive multi-product showcases to highlight your product range effectively.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Social Media Handling (10 Posts)</h4>
+                            <p class="detail-description">10 strategic social media posts with active management for consistent brand presence.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Brand Intro Visual</h4>
+                            <p class="detail-description">Professional brand introduction visual to establish credibility and brand recognition.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Product Promo Videos (3)</h4>
+                            <p class="detail-description">3 engaging promotional videos to boost product awareness and drive conversions.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Festival / Campaign Visual Pack</h4>
+                            <p class="detail-description">Special visual package for festivals and campaigns, keeping your brand relevant during key occasions.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">SEO Optimisation</h4>
+                            <p class="detail-description">Search engine optimization to improve your online visibility and reach more potential customers.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1339,31 +1893,89 @@
                 <div class="elite-glow elite-glow-3"></div>
             </div>
             <div class="gold-particle-container" id="goldParticleContainer"></div>
-            <div class="glass-card">
-                <h2 class="package-name">
-                    Reve Elite
-                    <span class="package-subtitle">Premium Subscription</span>
-                </h2>
-                <ul class="services-list">
-                    <li>Content Units: XXX</li>
-                    <li>Visuals & Short Videos</li>
-                    <li>Professional Social Management</li>
-                    <li>Flexible Usage</li>
-                    <li>Brand Intro Visual</li>
-                </ul>
-                <div class="price-bubble">
-                    <span class="price-text">₹10,999 <span class="price-period">/ month</span></span>
+            
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard4">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h2 class="package-name">
+                            Reve Elite
+                            <span class="package-subtitle">Premium Subscription</span>
+                        </h2>
+                        <ul class="services-list">
+                            <li>Content Units: XXX</li>
+                            <li>Visuals & Short Videos</li>
+                            <li>Professional Social Management</li>
+                            <li>Flexible Usage</li>
+                            <li>Brand Intro Visual</li>
+                        </ul>
+                        <div class="flip-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 12h6m-3-3v6m9-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Tap for details
+                        </div>
+                        <div class="price-bubble">
+                            <span class="price-text">₹10,999 <span class="price-period">/ month</span></span>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="back-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Close
+                        </div>
+                        <h3 class="back-title">Reve Elite</h3>
+                        <p class="back-subtitle">Premium Subscription Details</p>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Content Units (30 Units)</h4>
+                            <p class="detail-description">30 flexible content units monthly. Use them for any combination of graphics, visuals, or short videos based on your needs.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Visuals & Short Videos</h4>
+                            <p class="detail-description">Create stunning static visuals or dynamic short videos — the choice is yours within your monthly allocation.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Professional Social Management</h4>
+                            <p class="detail-description">Dedicated professional handling of your social media presence with strategic posting and engagement management.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Flexible Usage</h4>
+                            <p class="detail-description">Complete flexibility to allocate your content units as needed throughout the month based on campaign requirements.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Brand Intro Visual</h4>
+                            <p class="detail-description">Premium brand introduction visual crafted to elevate your brand identity and make impactful first impressions.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 5: Reve Black (Matte Black + Fog) -->
+        <!-- Section 5: Reve Black (Matte Black + Fog + Silver Elements) -->
         <section class="section section-black" data-section="5">
             <div class="black-ambient">
                 <div class="matte-texture"></div>
                 <div class="black-glow black-glow-1"></div>
                 <div class="black-glow black-glow-2"></div>
             </div>
+            
+            <!-- Silver Shimmer Effect -->
+            <div class="silver-shimmer"></div>
+            
+            <!-- Silver Dust Particles -->
+            <div class="silver-dust-container" id="silverDustContainer"></div>
+            
+            <!-- Silver Diamond Particles -->
+            <div class="silver-diamond-container" id="silverDiamondContainer"></div>
+            
             <div class="minimal-line-container" id="minimalLineContainer"></div>
             
             <!-- FOG EFFECT -->
@@ -1374,21 +1986,73 @@
                 <div class="fog-layer fog-layer-3"></div>
             </div>
             
-            <div class="glass-card">
-                <h2 class="package-name">
-                    Reve Black
-                    <span class="package-subtitle">Ultimate Experience</span>
-                </h2>
-                <ul class="services-list">
-                    <li>Content Units: XL</li>
-                    <li>Visuals & Short Videos</li>
-                    <li>Direct Creative Access</li>
-                    <li>Priority Handling</li>
-                    <li>Reduced Approval Loops</li>
-                    <li>Outside Routine Execution</li>
-                </ul>
-                <div class="price-bubble">
-                    <span class="price-text">₹15,999 <span class="price-period">/ month</span></span>
+            <div class="flip-card-container">
+                <div class="flip-card" id="flipCard5">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h2 class="package-name">
+                            Reve Black
+                            <span class="package-subtitle">Ultimate Experience</span>
+                        </h2>
+                        <ul class="services-list">
+                            <li>Content Units: XL</li>
+                            <li>Visuals & Short Videos</li>
+                            <li>Direct Creative Access</li>
+                            <li>Priority Handling</li>
+                            <li>Reduced Approval Loops</li>
+                            <li>Outside Routine Execution</li>
+                        </ul>
+                        <div class="flip-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 12h6m-3-3v6m9-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Tap for details
+                        </div>
+                        <div class="price-bubble">
+                            <span class="price-text">₹15,999 <span class="price-period">/ month</span></span>
+                        </div>
+                    </div>
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="back-hint">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Close
+                        </div>
+                        <h3 class="back-title">Reve Black</h3>
+                        <p class="back-subtitle">Ultimate Experience Details</p>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Content Units (40 Units)</h4>
+                            <p class="detail-description">40 premium content units monthly — the ultimate allocation for brands that demand consistent, high-quality output.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Visuals & Short Videos</h4>
+                            <p class="detail-description">Premium quality visuals and short videos with top-tier production value for maximum brand impact.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Direct Creative Access</h4>
+                            <p class="detail-description">Direct communication with the creative team for seamless collaboration and faster execution of ideas.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Priority Handling</h4>
+                            <p class="detail-description">Your projects get priority in our workflow, ensuring faster turnaround times and dedicated attention.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Reduced Approval Loops</h4>
+                            <p class="detail-description">Streamlined approval process with minimal back-and-forth, accelerating your content delivery timeline.</p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <h4 class="detail-title">Outside Routine Execution</h4>
+                            <p class="detail-description">Special requests and urgent requirements handled outside regular schedules for maximum flexibility.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1427,6 +2091,14 @@
         Back
     </a>
 
+    <!-- Contact Button -->
+    <a href="https://rexora-reve.netlify.app/contact" class="contact-btn" id="contactBtn">
+        Contact Us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </a>
+
     <script>
         // ============================================
         // STATE
@@ -1454,6 +2126,19 @@
         const worldTransitionOverlay = document.getElementById('worldTransitionOverlay');
         const premiumEntryOverlay = document.getElementById('premiumEntryOverlay');
         const premiumShimmer = document.getElementById('premiumShimmer');
+        const contactBtn = document.getElementById('contactBtn');
+        const flipCards = document.querySelectorAll('.flip-card');
+
+        // ============================================
+        // FLIP CARD FUNCTIONALITY
+        // ============================================
+        flipCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Prevent flip when clicking on price bubble
+                if (e.target.closest('.price-bubble')) return;
+                card.classList.toggle('flipped');
+            });
+        });
 
         // ============================================
         // CREATE PARTICLES
@@ -1543,6 +2228,42 @@
             }
         }
 
+        // NEW: Silver Dust Particles for Reve Black
+        function createSilverDust() {
+            const container = document.getElementById('silverDustContainer');
+            const count = window.innerWidth < 768 ? 30 : 60;
+            
+            for (let i = 0; i < count; i++) {
+                const dust = document.createElement('div');
+                dust.className = 'silver-dust';
+                const size = Math.random() * 4 + 1;
+                dust.style.width = `${size}px`;
+                dust.style.height = `${size}px`;
+                dust.style.left = `${Math.random() * 100}%`;
+                dust.style.animationDuration = `${Math.random() * 12 + 8}s`;
+                dust.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(dust);
+            }
+        }
+
+        // NEW: Silver Diamond Particles for Reve Black
+        function createSilverDiamonds() {
+            const container = document.getElementById('silverDiamondContainer');
+            const count = window.innerWidth < 768 ? 8 : 15;
+            
+            for (let i = 0; i < count; i++) {
+                const diamond = document.createElement('div');
+                diamond.className = 'silver-diamond';
+                const size = Math.random() * 20 + 10;
+                diamond.style.width = `${size}px`;
+                diamond.style.height = `${size}px`;
+                diamond.style.left = `${Math.random() * 100}%`;
+                diamond.style.animationDuration = `${Math.random() * 20 + 15}s`;
+                diamond.style.animationDelay = `${Math.random() * 12}s`;
+                container.appendChild(diamond);
+            }
+        }
+
         // ============================================
         // PREMIUM ENTRY ANIMATION (Prime to Elite)
         // ============================================
@@ -1570,6 +2291,9 @@
             const previousSection = state.currentSection;
             
             const enteringPremium = (previousSection === 3 && index === 4);
+            
+            // Reset all flip cards when changing sections
+            flipCards.forEach(card => card.classList.remove('flipped'));
             
             sections.forEach(section => {
                 section.classList.add('transitioning');
@@ -1647,6 +2371,14 @@
             scrollArrowLeft.style.color = uiColors[idx];
             backLink.style.color = uiColors[idx];
 
+            // Update contact button theme
+            contactBtn.classList.remove('light', 'gold');
+            if (isLite) {
+                contactBtn.classList.add('light');
+            } else if (isElite) {
+                contactBtn.classList.add('gold');
+            }
+
             navDotsContainer.classList.remove('dark', 'gold');
             if (isLite) {
                 navDotsContainer.classList.add('dark');
@@ -1668,6 +2400,9 @@
         // ============================================
         
         document.addEventListener('wheel', (e) => {
+            // Don't scroll if user is interacting with flip card back (scrollable content)
+            if (e.target.closest('.flip-card-back')) return;
+            
             e.preventDefault();
             
             const now = Date.now();
@@ -1686,6 +2421,9 @@
         }, { passive: true });
 
         document.addEventListener('touchend', (e) => {
+            // Don't trigger section change if interacting with flip card
+            if (e.target.closest('.flip-card-back')) return;
+            
             const deltaX = state.touchStartX - e.changedTouches[0].clientX;
             
             if (Math.abs(deltaX) > 50) {
@@ -1716,6 +2454,9 @@
                 scrollToSection(state.currentSection + 1);
             } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                 scrollToSection(state.currentSection - 1);
+            } else if (e.key === 'Escape') {
+                // Close any flipped cards on Escape
+                flipCards.forEach(card => card.classList.remove('flipped'));
             }
         });
 
@@ -1728,6 +2469,8 @@
             createDiamonds();
             createGoldParticles();
             createMinimalLines();
+            createSilverDust();
+            createSilverDiamonds();
             
             const translateX = -state.currentSection * 100;
             scrollContainer.style.transform = `translateX(${translateX}vw)`;
